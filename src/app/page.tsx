@@ -1,14 +1,12 @@
 /* eslint-disable @next/next/no-img-element -- Reuses a licensed remote catalog image directly. */
-
 import Link from "next/link";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import ProductCatalog from "@/components/products/ProductCatalog";
-import { productImageAssets } from "@/data/product-image-assets";
+// import { productImageAssets } from "@/data/product-image-assets";
 import { products } from "@/data/products";
-
+// import  heroImage from "../public/heroimage.webp";
 const brands = Array.from(new Set(products.map((product) => product.brand)));
-const heroImage = productImageAssets["apple-iphone-15-pro"];
 
 export default function Home() {
   return (
@@ -19,14 +17,12 @@ export default function Home() {
           aria-labelledby="hero-heading"
           className="eb-hero text-foreground"
         >
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-4 px-4 py-10 sm:px-6 sm:py-14 lg:min-h-[38rem] lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-12">
+          <div className="mx-auto grid max-w-7xl grid-cols-1  items-center gap-4 px-4 py-10 sm:px-6 sm:py-14 lg:min-h-[38rem] lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-12">
             <div className="max-w-xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-orange-800">
-                ELECTRO BAHAMO
-              </p>
+               
               <h1
                 id="hero-heading"
-                className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+                className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl text-orange-400"
               >
                 Find your next smartphone.
               </h1>
@@ -53,37 +49,11 @@ export default function Home() {
             </div>
 
             <figure className="eb-hero-visual">
-              <div className="eb-hero-photo-wrap">
-                <img
-                  src={heroImage.url}
-                  alt="Apple iPhone 15 Pro shown from multiple angles and in several finishes"
-                  width={960}
-                  height={720}
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="eb-hero-photo"
-                />
-              </div>
-              <figcaption className="eb-hero-credit">
-                 {/* <a
-                  href={heroImage.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-zinc-400 underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-hover"
-                >
-                   Photo: {heroImage.title} by {heroImage.creator}
-                </a> 
-                <span aria-hidden="true">·</span>
-                <a
-                  href={heroImage.licenseUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-zinc-400 underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-hover"
-                >
-                  {heroImage.licenseName}
-                </a>*/}
-              </figcaption>
+            <div
+              className="eb-hero-photo-wrap"
+              role="img"
+              aria-label="Apple iPhone 15 Pro shown from multiple angles and in several finishes"
+            />
             </figure>
           </div>
         </section>

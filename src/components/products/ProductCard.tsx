@@ -4,7 +4,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { getProductImageAsset } from "@/data/product-image-assets";
+// import { getProductImageAsset } from "@/data/product-image-assets";
 import { formatPrice } from "@/lib/utils";
 import type { Product } from "@/types/product";
 
@@ -15,7 +15,7 @@ interface ProductCardProps {
 export default function ProductCard({ product }: ProductCardProps) {
   const image = product.images[0];
   const [imageUnavailable, setImageUnavailable] = useState(false);
-  const imageAsset = image ? getProductImageAsset(image) : undefined;
+  // const imageAsset = image ? getProductImageAsset(image) : undefined;
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-white shadow-sm">
@@ -53,7 +53,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             </div>
           </div>
         )}
-        {image && !imageUnavailable && imageAsset && (
+        {/* {image && !imageUnavailable && imageAsset && (
           <figcaption className="absolute inset-x-0 bottom-0 z-10 flex flex-wrap items-center justify-end gap-x-1 bg-white/95 px-2 py-1 text-[10px] leading-4 text-muted">
             <a
               href={imageAsset.sourceUrl}
@@ -73,7 +73,7 @@ export default function ProductCard({ product }: ProductCardProps) {
               {imageAsset.licenseName}
             </a>
           </figcaption>
-        )}
+        )} */}
       </figure>
 
       <div className="flex flex-1 flex-col gap-3 p-4">
